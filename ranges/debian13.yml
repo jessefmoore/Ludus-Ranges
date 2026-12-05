@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://docs.ludus.cloud/schemas/range-config.json
+ludus:
+  - vm_name: "{{ range_id }}-debian13"
+    hostname: "{{ range_id }}-debian13"
+    template: debian-13-x64-server-template
+    vlan: 10
+    ip_last_octet: 67
+    ram_gb: 8
+    cpus: 4
+
+    linux:
+      packages:
+        - curl
+        - python3
+        - git
+        - pipx
+        - tmux
+
+    testing:
+      snapshot: false
+      block_internet: false
